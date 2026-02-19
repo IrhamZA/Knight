@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=3 uid="uid://4w44h83pulc4"]
+
+[ext_resource type="Script" uid="uid://u43v8lkmoftx" path="res://Scripts/menu.gd" id="1_4hy44"]
+[ext_resource type="FontFile" uid="uid://bi5to8npwlx0s" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="1_lti8b"]
+[ext_resource type="FontFile" uid="uid://cg00mt01y83v3" path="res://Assets/fonts/PixelOperator8.ttf" id="2_cayip"]
+[ext_resource type="Texture2D" uid="uid://byyv5bg8fa82b" path="res://Assets/ui/panel_brown.png" id="2_jsrd8"]
+[ext_resource type="Texture2D" uid="uid://c6awr5xytqtys" path="res://Assets/ui/panelInset_beigeLight.png" id="3_wbdvm"]
+[ext_resource type="Texture2D" uid="uid://00lrnwnsseky" path="res://Assets/ui/arrowBlue_right.png" id="6_wbdvm"]
+[ext_resource type="Texture2D" uid="uid://bwokfk54whlpd" path="res://Assets/ui/iconCross_blue.png" id="7_q3rjx"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4hy44")
+
+[node name="BG" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jsrd8")
+expand_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -234.0
+offset_top = -178.0
+offset_right = 234.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_wbdvm")
+expand_mode = 2
+
+[node name="Knight" type="Label" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 55.0
+offset_bottom = -196.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_lti8b")
+theme_override_font_sizes/font_size = 64
+text = "Knight"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Container" type="VBoxContainer" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = 202.0
+offset_right = -178.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Start" type="Button" parent="TextureRect/Container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.43137255, 0.5686275, 0.13725491, 1)
+theme_override_colors/font_hover_color = Color(0.43137255, 0.5686275, 0.13725491, 1)
+theme_override_colors/icon_normal_color = Color(0.43221608, 0.56915075, 0.13681102, 1)
+theme_override_fonts/font = ExtResource("2_cayip")
+text = "Start"
+icon = ExtResource("6_wbdvm")
+flat = true
+expand_icon = true
+
+[node name="Quit" type="Button" parent="TextureRect/Container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_cayip")
+text = "Quit"
+icon = ExtResource("7_q3rjx")
+flat = true
+expand_icon = true
+
+[connection signal="pressed" from="TextureRect/Container/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="TextureRect/Container/Quit" to="." method="_on_quit_pressed"]
